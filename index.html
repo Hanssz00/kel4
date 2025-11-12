@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panduan Tata Cara Shalat 5 Waktu - Interaktif</title>
+  <meta name="description" content="Panduan interaktif tata cara shalat 5 waktu (Subuh, Zuhur, Asar, Maghrib, Isya) lengkap dengan bacaan Arab, latin, dan terjemahan." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg:#ffffff; --fg:#111827; --accent:#0ea5a4; --muted:#6b7280;
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      line-height:1.6;
+    }
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);}
+    body{padding:24px;display:flex;justify-content:center;}
+    .container{max-width:900px;width:100%;}
+    h1,h2{color:var(--accent);}
+    select{padding:10px;border:1px solid #ccc;border-radius:6px;font-size:1rem;margin-bottom:16px;}
+    article.card{
+      background:#f8fafc;padding:20px;border-radius:12px;
+      box-shadow:0 4px 18px rgba(2,6,23,0.06);margin-bottom:20px;
+    }
+    .step{margin:18px 0;padding:16px;border:1px solid #e6eef0;border-radius:8px;background:white;}
+    .arab{font-size:1.3em;direction:rtl;text-align:right;margin-top:6px;}
+    .latin{font-style:italic;color:var(--muted);}
+    .terjemah{margin-top:6px;}
+    footer{margin-top:20px;font-size:0.9rem;color:var(--muted);text-align:center;}
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#2eb694;--fg:#fbf7f7;--accent:#92f8bf;--muted:#0c0c0c;}
+      article.card{background:#6cd372;border-color:#f3f0f0;}
+      .step{background:#5c7e6c;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Panduan Tata Cara Shalat 5 Waktu</h1>
+      <p>Panduan singkat karya kelompok 4.</p>
+      <label for="pilihSholat"><b>Pilih Shalat:</b></label>
+      <select id="pilihSholat" onchange="tampilkanShalat()">
+        <option value="">-- Pilih --</option>
+        <option value="subuh">Subuh (2 rakaat)</option>
+        <option value="dzuhur">Zuhur (4 rakaat)</option>
+        <option value="ashar">Asar (4 rakaat)</option>
+        <option value="maghrib">Maghrib (3 rakaat)</option>
+        <option value="isya">Isya (4 rakaat)</option>
+      </select>
+    </header>
+
+    <section id="kontenShalat"></section>
+
+    <footer>
+      © Properti Kelompok 4
+    </footer>
+  </div>
+
+  <script>
+    const dataShalat = {
+      subuh: {
+        nama: "Shalat Subuh",
+        rakaat: 2,
+        niat: "نَوَيْتُ أَنْ أُصَلِّيَ فَرْضَ الصُّبْحِ رَكْعَتَيْنِ لِلّٰهِ تَعَالَى",
+      },
+      dzuhur: {
+        nama: "Shalat Zuhur",
+        rakaat: 4,
+        niat: "نَوَيْتُ أَنْ أُصَلِّيَ فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ لِلّٰهِ تَعَالَى",
+      },
+      ashar: {
+        nama: "Shalat Asar",
+        rakaat: 4,
+        niat: "نَوَيْتُ أَنْ أُصَلِّيَ فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ لِلّٰهِ تَعَالَى",
+      },
+      maghrib: {
+        nama: "Shalat Maghrib",
+        rakaat: 3,
+        niat: "نَوَيْتُ أَنْ أُصَلِّيَ فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ لِلّٰهِ تَعَالَى",
+      },
+      isya: {
+        nama: "Shalat Isya",
+        rakaat: 4,
+        niat: "نَوَيْتُ أَنْ أُصَلِّيَ فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ لِلّٰهِ تَعَالَى",
+      }
+    };
+
+    function tampilkanShalat() {
+      const pilih = document.getElementById("pilihSholat").value;
+      const konten = document.getElementById("kontenShalat");
+      if (!pilih) { konten.innerHTML = ""; return; }
+
+      const s = dataShalat[pilih];
+      konten.innerHTML = `
+        <article class="card">
+          <h2>${s.nama}</h2>
+          <p><b>Jumlah rakaat:</b> ${s.rakaat}</p>
+          <div class="step">
+            <h3>1. Niat</h3>
+            <div class="arab">${s.niat}</div>
+            <div class="latin"><i>Nawaitu an usholliya fardha ${pilih} lillāhi ta‘ālā</i></div>
+            <div class="terjemah">Aku niat shalat fardhu ${s.nama.replace("Shalat ","")} karena Allah Ta‘ala.</div>
+          </div>
+
+          <div class="step">
+            <h3>2. Takbiratul Ihram</h3>
+            <div class="arab">اَللّٰهُ أَكْبَرُ</div>
+            <div class="latin">Allāhu Akbar</div>
+            <div class="terjemah">Allah Maha Besar.</div>
+          </div>
+
+          <div class="step">
+            <h3>3. Bacaan Al-Fatihah dan Surat Pendek</h3>
+            <div class="arab">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ...</div>
+            <div class="latin"><i>Bismillāhir-raḥmānir-raḥīm...</i></div>
+            <div class="terjemah">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang...</div>
+          </div>
+
+          <div class="step">
+            <h3>4. Ruku'</h3>
+            <div class="arab">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div>
+            <div class="latin">Subhāna rabbiyal-‘azhīm</div>
+            <div class="terjemah">Maha Suci Tuhanku Yang Maha Agung.</div>
+          </div>
+
+          <div class="step">
+            <h3>5. I'tidal</h3>
+            <div class="arab">سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ</div>
+            <div class="latin">Sami‘allāhu liman ḥamidah</div>
+            <div class="terjemah">Allah mendengar orang yang memuji-Nya.</div>
+          </div>
+
+          <div class="step">
+            <h3>6. Sujud</h3>
+            <div class="arab">سُبْحَانَ رَبِّيَ الأَعْلَى</div>
+            <div class="latin">Subhāna rabbiyal-a‘lā</div>
+            <div class="terjemah">Maha Suci Tuhanku Yang Maha Tinggi.</div>
+          </div>
+
+          <div class="step">
+            <h3>7. Duduk di antara dua sujud</h3>
+            <div class="arab">رَبِّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي</div>
+            <div class="latin">Rabbighfir lī, warḥamnī, wahdinī, wa‘āfinī, warzuqnī</div>
+            <div class="terjemah">Ya Tuhanku, ampunilah aku, rahmatilah aku, berilah aku petunjuk, kesehatan, dan rezeki.</div>
+          </div>
+
+          <div class="step">
+            <h3>8. Tasyahhud Akhir</h3>
+            <div class="arab">التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...</div>
+            <div class="latin"><i>At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt...</i></div>
+            <div class="terjemah">Segala penghormatan, shalawat, dan kebaikan bagi Allah...</div>
+          </div>
+
+          <div class="step">
+            <h3>9. Salam</h3>
+            <div class="arab">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ</div>
+            <div class="latin">As-salāmu ‘alaikum wa raḥmatullāh</div>
+            <div class="terjemah">Semoga keselamatan dan rahmat Allah tercurah kepadamu.</div>
+          </div>
+
+          <p><b>Keterangan:</b> Urutan diulang sesuai jumlah rakaat (${s.rakaat}).</p>
+        </article>
+      `;
+    }
+  </script>
+</body>
+</html>
